@@ -1,20 +1,20 @@
 import { MoveUpRight } from "lucide-react";
-import PageHeader from "@/components/PageHeader";
+import SectionHeader from "@/components/SectionHeader";
 import SectionLabel from "@/components/SectionLabel";
 import { education, internship } from "@/data/experience";
 import { profile } from "@/data/profile";
 
-function ExperiencePage() {
+function ExperienceSection() {
   return (
-    <div className="mx-auto max-w-3xl pb-10">
-      <PageHeader
+    <section id="experience" className="mx-auto max-w-3xl scroll-mt-20 border-t border-[var(--card-border)] py-16">
+      <SectionHeader
         eyebrow="Experience"
         title={internship.role}
         intro={`${internship.company}, ${internship.location} · ${internship.period} · ${internship.hours}`}
       />
 
       {internship.systems.map((system, index) => (
-        <section key={system.name} className="mt-14">
+        <div key={system.name} className="mt-14">
           <SectionLabel>
             {String(index + 1).padStart(2, "0")} — {system.name.toLowerCase()}
           </SectionLabel>
@@ -28,16 +28,16 @@ function ExperiencePage() {
               </li>
             ))}
           </ul>
-        </section>
+        </div>
       ))}
 
-      <section className="mt-14">
+      <div className="mt-14">
         <SectionLabel>03 — education</SectionLabel>
         <div className="mt-4 border-t border-[var(--card-border)]">
           {education.map((item) => (
             <div key={item.degree} className="border-b border-[var(--card-border)] py-4">
               <div className="flex items-baseline justify-between gap-4">
-                <h3 className="text-sm font-medium">{item.degree}</h3>
+                <h4 className="text-sm font-medium">{item.degree}</h4>
                 <span className="shrink-0 font-mono text-xs text-[var(--text-faint)]">
                   {item.year}
                 </span>
@@ -46,7 +46,7 @@ function ExperiencePage() {
             </div>
           ))}
         </div>
-      </section>
+      </div>
 
       <a
         href={profile.journeyBlog}
@@ -56,8 +56,8 @@ function ExperiencePage() {
       >
         read the full story on my journey blog <MoveUpRight size={11} />
       </a>
-    </div>
+    </section>
   );
 }
 
-export default ExperiencePage;
+export default ExperienceSection;

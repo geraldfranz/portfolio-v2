@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, Download, FileText, Mail, Phone } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import PageHeader from "@/components/PageHeader";
+import SectionHeader from "@/components/SectionHeader";
 import SectionLabel from "@/components/SectionLabel";
 import { profile } from "@/data/profile";
 
@@ -36,7 +36,7 @@ const rowClass =
 const labelClass =
   "font-mono text-xs uppercase tracking-widest text-[var(--text-faint)]";
 
-function ContactPage() {
+function ContactSection() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -53,8 +53,8 @@ function ContactPage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl pb-10">
-      <PageHeader
+    <section id="contact" className="mx-auto max-w-3xl scroll-mt-20 border-t border-[var(--card-border)] py-16">
+      <SectionHeader
         eyebrow="Let's connect"
         title="Get in Touch."
         intro="Have a question, an opportunity, or just want to connect? Feel free to reach out. I'd be happy to hear from you."
@@ -95,7 +95,7 @@ function ContactPage() {
         </a>
       </div>
 
-      <section className="mt-16">
+      <div className="mt-16">
         <SectionLabel>01 — send a message</SectionLabel>
         <form onSubmit={handleSubmit} className="mt-4 space-y-5 border-t border-[var(--card-border)] pt-6">
           <div className="space-y-2">
@@ -121,9 +121,9 @@ function ContactPage() {
             This opens your email app with the message filled in.
           </p>
         </form>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }
 
-export default ContactPage;
+export default ContactSection;

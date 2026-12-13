@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import { Link, Outlet, useLocation } from "react-router-dom";
+import { useEffect, useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
 import { flushSync } from "react-dom";
 
@@ -12,8 +11,7 @@ type ViewTransitionDocument = Document & {
   startViewTransition?: (callback: () => void) => unknown;
 };
 
-function AppLayout() {
-  const { pathname } = useLocation();
+function AppLayout({ children }: { children: (theme: Theme) => ReactNode }) {
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState<Theme>(() =>
     localStorage.getItem("theme") === "light" ? "light" : "dark",
@@ -53,9 +51,11 @@ function AppLayout() {
     localStorage.setItem("theme", theme);
   }, [theme]);
 
+  // The sections don't exist yet when the browser first looks for the #hash.
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -83,9 +83,9 @@ function AppLayout() {
 
       {/* Mobile top bar */}
       <header className="sticky top-0 z-30 flex items-center justify-between border-b border-foreground/10 bg-background/70 px-4 py-3 backdrop-blur-xl lg:hidden">
-        <Link to="/">
+        <a href="#about">
           <Logo />
-        </Link>
+        </a>
         <button
           onClick={() => setOpen(true)}
           aria-label="Open menu"
@@ -136,7 +136,7 @@ function AppLayout() {
           className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(currentColor_1px,transparent_1px)] bg-[length:16px_16px] text-foreground/10 [mask-image:radial-gradient(ellipse_at_center,transparent_55%,white_100%)] lg:left-60"
         />
         <div className="relative mx-auto w-full max-w-5xl">
-          <Outlet context={theme} />
+          {children(theme)}
         </div>
       </main>
     </div>

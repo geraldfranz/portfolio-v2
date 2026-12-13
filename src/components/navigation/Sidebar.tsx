@@ -1,4 +1,3 @@
-import { NavLink } from "react-router-dom";
 import {
   Briefcase,
   FolderGit2,
@@ -10,6 +9,7 @@ import {
 } from "lucide-react";
 import Logo from "@/components/Logo";
 import { profile } from "@/data/profile";
+import { useActiveSection } from "@/hooks/useActiveSection";
 import type { Theme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
@@ -20,18 +20,20 @@ interface SidebarProps {
 }
 
 const links = [
-  { to: "/", label: "about", icon: User },
-  { to: "/experience", label: "experience", icon: Briefcase },
-  { to: "/projects", label: "projects", icon: FolderGit2 },
-  { to: "/contact", label: "contact", icon: Mail },
+  { id: "about", icon: User },
+  { id: "experience", icon: Briefcase },
+  { id: "projects", icon: FolderGit2 },
+  { id: "contact", icon: Mail },
 ];
+
+const sectionIds = links.map((link) => link.id);
 
 const themeOptions = [
   { value: "light", label: "Light mode", icon: Sun },
   { value: "dark", label: "Dark mode", icon: Moon },
 ] as const;
 
-const linkClass = ({ isActive }: { isActive: boolean }) =>
+const linkClass = (isActive: boolean) =>
   cn(
     "flex items-center gap-3 rounded-md px-2 py-1.5 font-mono text-[13px] transition",
     isActive
@@ -47,23 +49,25 @@ export default function Sidebar({
   theme,
   onThemeChange,
 }: SidebarProps) {
+  const active = useActiveSection(sectionIds);
+
   return (
     <div className="flex h-full flex-col px-4 py-6">
-      <NavLink to="/" end onClick={onNavigate} className="w-fit px-2">
+      <a href="#about" onClick={onNavigate} className="w-fit px-2">
         <Logo />
-      </NavLink>
+      </a>
 
       <nav className="mt-8">
-        {links.map(({ to, label, icon: Icon }) => (
-          <NavLink
-            key={to}
-            to={to}
-            end={to === "/"}
+        {links.map(({ id, icon: Icon }) => (
+          <a
+            key={id}
+            href={`#${id}`}
             onClick={onNavigate}
-            className={linkClass}
+            aria-current={active === id ? "location" : undefined}
+            className={linkClass(active === id)}
           >
-            <Icon size={14} /> {label}
-          </NavLink>
+            <Icon size={14} /> {id}
+          </a>
         ))}
 
         <div className={dividerClass} />
@@ -72,7 +76,7 @@ export default function Sidebar({
           href={profile.journeyBlog}
           target="_blank"
           rel="noreferrer"
-          className={linkClass({ isActive: false })}
+          className={linkClass(false)}
         >
           <MoveUpRight size={14} /> journey blog
         </a>

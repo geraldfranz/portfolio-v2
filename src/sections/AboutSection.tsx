@@ -1,5 +1,4 @@
 import { lazy, Suspense, type ReactNode } from "react";
-import { Link, useOutletContext } from "react-router-dom";
 import {
   Briefcase,
   Code2,
@@ -39,13 +38,12 @@ function Chip({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   );
 }
 
-function AboutPage() {
-  const theme = useOutletContext<Theme>();
+function AboutSection({ theme }: { theme: Theme }) {
   const isDark = theme === "dark";
 
   return (
-    <div className="mx-auto max-w-3xl pb-10">
-      <section className="flex flex-col gap-8 sm:flex-row sm:items-center">
+    <section id="about" className="mx-auto max-w-3xl scroll-mt-20 pb-16">
+      <div className="flex flex-col gap-8 sm:flex-row sm:items-center">
         <div
           role="img"
           aria-label={`Portrait of ${profile.name}`}
@@ -108,14 +106,14 @@ function AboutPage() {
             <a href={profile.resume} download={profile.resumeFileName} className={linkClass}>
               resume <MoveUpRight size={11} />
             </a>
-            <Link to="/contact" className={linkClass}>
+            <a href="#contact" className={linkClass}>
               contact <MoveUpRight size={11} />
-            </Link>
+            </a>
           </div>
         </div>
-      </section>
+      </div>
 
-      <section className="mt-14 overflow-hidden rounded-xl border border-[var(--card-border)] bg-[image:var(--card-gradient)]">
+      <div className="mt-14 overflow-hidden rounded-xl border border-[var(--card-border)] bg-[image:var(--card-gradient)]">
         <div className="grid grid-cols-1 divide-y divide-[var(--card-border)] border-b border-[var(--card-border)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {affiliations.map((item) => (
             <div key={item.name} className="p-4">
@@ -136,30 +134,30 @@ function AboutPage() {
             </div>
           ))}
         </div>
-      </section>
+      </div>
 
-      <section className="mt-16">
+      <div className="mt-16">
         <SectionLabel>01 — skills</SectionLabel>
         <div className="mt-4 border-t border-[var(--card-border)]">
           {skillGroups.map((group) => (
             <div key={group.name} className="border-b border-[var(--card-border)] py-4">
-              <h3 className="text-sm font-medium">{group.name}</h3>
+              <h4 className="text-sm font-medium">{group.name}</h4>
               <p className="mt-1 text-sm leading-7 text-[var(--text-muted)]">
                 {group.items.join(" · ")}
               </p>
             </div>
           ))}
         </div>
-      </section>
+      </div>
 
-      <section className="mt-16">
+      <div className="mt-16">
         <SectionLabel>02 — core competencies</SectionLabel>
         <p className="mt-4 border-t border-[var(--card-border)] pt-4 text-sm leading-7 text-[var(--text-muted)]">
           {competencies.join(" · ")}
         </p>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }
 
-export default AboutPage;
+export default AboutSection;

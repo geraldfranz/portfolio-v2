@@ -1,11 +1,11 @@
 import { MoveUpRight } from "lucide-react";
-import PageHeader from "@/components/PageHeader";
+import SectionHeader from "@/components/SectionHeader";
 import { projects } from "@/data/projects";
 
-function ProjectsPage() {
+function ProjectsSection() {
   return (
-    <div className="mx-auto max-w-3xl pb-10">
-      <PageHeader
+    <section id="projects" className="mx-auto max-w-3xl scroll-mt-20 border-t border-[var(--card-border)] py-16">
+      <SectionHeader
         eyebrow="Projects"
         title="Things I've built."
         intro="Capstone, team and personal work."
@@ -15,7 +15,7 @@ function ProjectsPage() {
         {projects.map((project) => (
           <article key={project.name} className="border-b border-[var(--card-border)] py-6">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h2 className="text-sm font-medium">{project.name}</h2>
+              <h3 className="text-sm font-medium">{project.name}</h3>
               <span className="font-mono text-xs text-[var(--text-faint)]">
                 {project.type}
               </span>
@@ -49,8 +49,8 @@ function ProjectsPage() {
           </article>
         ))}
       </div>
-    </div>
+    </section>
   );
 }
 
-export default ProjectsPage;
+export default ProjectsSection;
