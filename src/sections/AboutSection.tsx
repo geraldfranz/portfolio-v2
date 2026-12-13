@@ -27,11 +27,11 @@ const stats = [
 ];
 
 const linkClass =
-  "inline-flex items-center gap-1 transition hover:text-[var(--text-primary)]";
+  "inline-flex items-center gap-1 transition hover:text-(--text-primary)";
 
 function Chip({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   return (
-    <span className="mx-0.5 inline-flex items-center gap-1 rounded-md border border-[var(--card-border)] bg-[image:var(--card-gradient)] px-1.5 py-px align-middle text-[0.8em] font-medium leading-none text-[var(--text-primary)]">
+    <span className="mx-0.5 inline-flex items-center gap-1 rounded-md border border-(--card-border) bg-(image:--card-gradient) px-1.5 py-px align-middle text-[0.8em] font-medium leading-none text-(--text-primary)">
       {icon}
       {children}
     </span>
@@ -47,11 +47,11 @@ function AboutSection({ theme }: { theme: Theme }) {
         <div
           role="img"
           aria-label={`Portrait of ${profile.name}`}
-          className="aspect-[4/5] w-52 shrink-0 overflow-hidden sm:w-64"
+          className="aspect-4/5 w-52 shrink-0 overflow-hidden sm:w-64"
         >
           <Suspense
             fallback={
-              <div className="h-full w-full animate-pulse bg-gradient-to-b from-foreground/10 to-transparent" />
+              <div className="h-full w-full animate-pulse bg-linear-to-b from-foreground/10 to-transparent" />
             }
           >
             <HalftoneReveal
@@ -77,11 +77,11 @@ function AboutSection({ theme }: { theme: Theme }) {
           <h1 className="gradient-text text-4xl font-semibold tracking-tight sm:text-5xl">
             Franz Berja
           </h1>
-          <p className="mt-3 font-mono text-xs text-[var(--text-muted)]">
+          <p className="mt-3 font-mono text-xs text-(--text-muted)">
             Open to Software Engineer and Frontend / Full-Stack roles
           </p>
 
-          <p className="mt-5 leading-8 text-[var(--text-body)]">
+          <p className="mt-5 leading-8 text-(--text-body)">
             I'm a{" "}
             <Chip icon={<GraduationCap size={12} />}>Computer Science</Chip>{" "}
             student who completed a{" "}
@@ -90,13 +90,13 @@ function AboutSection({ theme }: { theme: Theme }) {
             &amp; payroll system with{" "}
             <Chip icon={<Code2 size={12} />}>React</Chip> and Tailwind CSS.
           </p>
-          <p className="mt-3 leading-8 text-[var(--text-body)]">
+          <p className="mt-3 leading-8 text-(--text-body)">
             I work on API integration, form validation and{" "}
             <Chip icon={<Monitor size={12} />}>responsive design</Chip>, and I'm
             looking to keep growing within a development team.
           </p>
 
-          <div className="mt-5 flex flex-wrap gap-4 font-mono text-xs text-[var(--text-muted)]">
+          <div className="mt-5 flex flex-wrap gap-4 font-mono text-xs text-(--text-muted)">
             <a href={profile.github} target="_blank" rel="noreferrer" className={linkClass}>
               github <MoveUpRight size={11} />
             </a>
@@ -113,22 +113,22 @@ function AboutSection({ theme }: { theme: Theme }) {
         </div>
       </div>
 
-      <div className="mt-14 overflow-hidden rounded-xl border border-[var(--card-border)] bg-[image:var(--card-gradient)]">
-        <div className="grid grid-cols-1 divide-y divide-[var(--card-border)] border-b border-[var(--card-border)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      <div className="mt-14 overflow-hidden rounded-xl border border-(--card-border) bg-(image:--card-gradient)">
+        <div className="grid grid-cols-1 divide-y divide-(--card-border) border-b border-(--card-border) sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {affiliations.map((item) => (
             <div key={item.name} className="p-4">
               <p className="text-sm font-medium">{item.name}</p>
-              <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-[var(--text-faint)]">
+              <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-(--text-faint)">
                 {item.note}
               </p>
             </div>
           ))}
         </div>
-        <div className="grid grid-cols-3 divide-x divide-[var(--card-border)]">
+        <div className="grid grid-cols-3 divide-x divide-(--card-border)">
           {stats.map((stat) => (
             <div key={stat.label} className="p-4">
               <p className="text-2xl font-medium">{stat.value}</p>
-              <p className="mt-2 font-mono text-[10px] uppercase tracking-widest text-[var(--text-faint)]">
+              <p className="mt-2 font-mono text-[10px] uppercase tracking-widest text-(--text-faint)">
                 {stat.label}
               </p>
             </div>
@@ -138,11 +138,11 @@ function AboutSection({ theme }: { theme: Theme }) {
 
       <div className="mt-16">
         <SectionLabel>01 — skills</SectionLabel>
-        <div className="mt-4 border-t border-[var(--card-border)]">
+        <div className="mt-4 border-t border-(--card-border)">
           {skillGroups.map((group) => (
-            <div key={group.name} className="border-b border-[var(--card-border)] py-4">
+            <div key={group.name} className="border-b border-(--card-border) py-4">
               <h4 className="text-sm font-medium">{group.name}</h4>
-              <p className="mt-1 text-sm leading-7 text-[var(--text-muted)]">
+              <p className="mt-1 text-sm leading-7 text-(--text-muted)">
                 {group.items.join(" · ")}
               </p>
             </div>
@@ -152,7 +152,7 @@ function AboutSection({ theme }: { theme: Theme }) {
 
       <div className="mt-16">
         <SectionLabel>02 — core competencies</SectionLabel>
-        <p className="mt-4 border-t border-[var(--card-border)] pt-4 text-sm leading-7 text-[var(--text-muted)]">
+        <p className="mt-4 border-t border-(--card-border) pt-4 text-sm leading-7 text-(--text-muted)">
           {competencies.join(" · ")}
         </p>
       </div>

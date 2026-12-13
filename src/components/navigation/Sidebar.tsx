@@ -37,12 +37,12 @@ const linkClass = (isActive: boolean) =>
   cn(
     "flex items-center gap-3 rounded-md px-2 py-1.5 font-mono text-[13px] transition",
     isActive
-      ? "bg-gradient-to-r from-foreground/10 to-transparent text-foreground"
+      ? "bg-linear-to-r from-foreground/10 to-transparent text-foreground"
       : "text-foreground/55 hover:text-foreground",
   );
 
 const dividerClass =
-  "my-4 h-px bg-gradient-to-r from-foreground/15 to-transparent";
+  "my-4 h-px bg-linear-to-r from-foreground/15 to-transparent";
 
 export default function Sidebar({
   onNavigate,
@@ -83,7 +83,7 @@ export default function Sidebar({
       </nav>
 
       <div className="mt-auto pt-8">
-        <div className="mx-auto mb-5 flex w-fit items-center gap-0.5 rounded-full border border-foreground/10 bg-foreground/[0.03] p-0.5">
+        <div className="mx-auto mb-5 flex w-fit items-center gap-0.5 rounded-full border border-foreground/10 bg-foreground/3 p-0.5">
           {themeOptions.map(({ value, label, icon: Icon }) => (
             <button
               key={value}
@@ -116,7 +116,7 @@ export default function Sidebar({
 
         <a
           href={`mailto:${profile.email}`}
-          className="mt-2 block break-words px-2 font-mono text-xs text-foreground"
+          className="mt-2 block wrap-break-word px-2 font-mono text-xs text-foreground"
         >
           {profile.email.split("@")[0]}
           <wbr />@{profile.email.split("@")[1]}

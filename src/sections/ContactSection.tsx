@@ -28,13 +28,13 @@ const contacts = [
 ];
 
 const inputClass =
-  "w-full rounded-lg border border-[var(--card-border)] bg-[image:var(--card-gradient)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-faint)] focus:border-[var(--text-muted)]";
+  "w-full rounded-lg border border-(--card-border) bg-(image:--card-gradient) px-4 py-3 text-sm text-(--text-primary) outline-none transition placeholder:text-(--text-faint) focus:border-(--text-muted)";
 
 const rowClass =
-  "flex items-center justify-between gap-4 border-b border-[var(--card-border)] py-5 transition hover:bg-black/[0.03] dark:hover:bg-white/[0.05]";
+  "flex items-center justify-between gap-4 border-b border-(--card-border) py-5 transition hover:bg-black/3 dark:hover:bg-white/5";
 
 const labelClass =
-  "font-mono text-xs uppercase tracking-widest text-[var(--text-faint)]";
+  "font-mono text-xs uppercase tracking-widest text-(--text-faint)";
 
 function ContactSection() {
   const [name, setName] = useState("");
@@ -53,14 +53,14 @@ function ContactSection() {
   }
 
   return (
-    <section id="contact" className="mx-auto max-w-3xl scroll-mt-20 border-t border-[var(--card-border)] py-16">
+    <section id="contact" className="mx-auto max-w-3xl scroll-mt-20 border-t border-(--card-border) py-16">
       <SectionHeader
         eyebrow="Let's connect"
         title="Get in Touch."
         intro="Have a question, an opportunity, or just want to connect? Feel free to reach out. I'd be happy to hear from you."
       />
 
-      <div className="mt-14 border-t border-[var(--card-border)]">
+      <div className="mt-14 border-t border-(--card-border)">
         {contacts.map(({ label, value, href, icon: Icon }) => {
           const external = href.startsWith("https://");
           return (
@@ -72,32 +72,32 @@ function ContactSection() {
               className={rowClass}
             >
               <div className="flex min-w-0 items-center gap-4">
-                <Icon size={18} className="shrink-0 text-[var(--text-muted)]" />
+                <Icon size={18} className="shrink-0 text-(--text-muted)" />
                 <div className="min-w-0">
                   <p className={labelClass}>{label}</p>
                   <p className="mt-1 break-all text-sm font-medium">{value}</p>
                 </div>
               </div>
-              <ArrowUpRight size={16} className="shrink-0 text-[var(--text-faint)]" />
+              <ArrowUpRight size={16} className="shrink-0 text-(--text-faint)" />
             </a>
           );
         })}
 
         <a href={profile.resume} download={profile.resumeFileName} className={rowClass}>
           <div className="flex items-center gap-4">
-            <FileText size={18} className="text-[var(--text-muted)]" />
+            <FileText size={18} className="text-(--text-muted)" />
             <div>
               <p className={labelClass}>Resume</p>
               <p className="mt-1 text-sm font-medium">Download PDF</p>
             </div>
           </div>
-          <Download size={16} className="text-[var(--text-faint)]" />
+          <Download size={16} className="text-(--text-faint)" />
         </a>
       </div>
 
       <div className="mt-16">
         <SectionLabel>01 — send a message</SectionLabel>
-        <form onSubmit={handleSubmit} className="mt-4 space-y-5 border-t border-[var(--card-border)] pt-6">
+        <form onSubmit={handleSubmit} className="mt-4 space-y-5 border-t border-(--card-border) pt-6">
           <div className="space-y-2">
             <label htmlFor="name" className={labelClass}>Your name</label>
             <input id="name" type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Enter your name" required className={inputClass} />
@@ -112,12 +112,12 @@ function ContactSection() {
           </div>
           <button
             type="submit"
-            className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[var(--card-border)] bg-[image:var(--card-gradient)] px-5 py-3 text-sm font-medium transition hover:opacity-80"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-(--card-border) bg-(image:--card-gradient) px-5 py-3 text-sm font-medium transition hover:opacity-80"
           >
             Send Message
             <ArrowUpRight size={15} />
           </button>
-          <p className="text-xs text-[var(--text-faint)]">
+          <p className="text-xs text-(--text-faint)">
             This opens your email app with the message filled in.
           </p>
         </form>

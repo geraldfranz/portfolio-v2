@@ -77,7 +77,7 @@ function AppLayout({ children }: { children: (theme: Theme) => ReactNode }) {
   return (
     <div className="min-h-screen lg:flex">
       {/* Desktop sidebar */}
-      <aside className="z-10 hidden border-r border-foreground/10 bg-gradient-to-b from-background/90 to-background/60 px-4 py-8 backdrop-blur-xl dark:from-foreground/[0.05] dark:to-background/40 lg:sticky lg:top-0 lg:block lg:h-screen lg:w-60 lg:shrink-0 lg:overflow-y-auto">
+      <aside className="z-10 hidden border-r border-foreground/10 bg-linear-to-b from-background/90 to-background/60 px-4 py-8 backdrop-blur-xl dark:from-foreground/5 dark:to-background/40 lg:sticky lg:top-0 lg:block lg:h-screen lg:w-60 lg:shrink-0 lg:overflow-y-auto">
         {sidebar}
       </aside>
 
@@ -114,7 +114,7 @@ function AppLayout({ children }: { children: (theme: Theme) => ReactNode }) {
         />
         <aside
           className={cn(
-            "absolute inset-y-0 left-0 w-64 max-w-[85%] overflow-y-auto border-r border-foreground/10 bg-gradient-to-b from-panel-top to-panel-bottom px-4 py-8 transition-transform duration-300",
+            "absolute inset-y-0 left-0 w-64 max-w-[85%] overflow-y-auto border-r border-foreground/10 bg-linear-to-b from-panel-top to-panel-bottom px-4 py-8 transition-transform duration-300",
             open ? "translate-x-0" : "-translate-x-full",
           )}
         >
@@ -133,7 +133,7 @@ function AppLayout({ children }: { children: (theme: Theme) => ReactNode }) {
       <main className="relative z-10 min-h-screen min-w-0 flex-1 px-6 py-10 sm:px-10 lg:px-16">
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(currentColor_1px,transparent_1px)] bg-[length:16px_16px] text-foreground/10 [mask-image:radial-gradient(ellipse_at_center,transparent_55%,white_100%)] lg:left-60"
+          className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(currentColor_1px,transparent_1px)] bg-size-[16px_16px] text-foreground/10 mask-[radial-gradient(ellipse_at_center,transparent_55%,white_100%)] lg:left-60"
         />
         <div className="relative mx-auto w-full max-w-5xl">
           {children(theme)}
