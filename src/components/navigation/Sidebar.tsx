@@ -112,9 +112,10 @@ export default function Sidebar({
 
         <a
           href={`mailto:${profile.email}`}
-          className="mt-2 block break-all px-2 font-mono text-xs text-foreground"
+          className="mt-2 block break-words px-2 font-mono text-xs text-foreground"
         >
-          {profile.email}
+          {profile.email.split("@")[0]}
+          <wbr />@{profile.email.split("@")[1]}
         </a>
       </div>
     </div>
