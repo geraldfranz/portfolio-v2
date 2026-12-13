@@ -1,12 +1,13 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 
 import AppLayout from "@/components/layout/AppLayout";
+import AboutPage from "@/pages/AboutPage";
 
 function AppRoutes() {
   return (
     <Routes>
       <Route element={<AppLayout />}>
-        <Route index element={<h1>Gerald Franz Berja</h1>} />
+        <Route index element={<AboutPage />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
